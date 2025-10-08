@@ -1,0 +1,115 @@
+/* การจัดสไตล์พื้นฐาน */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* การจัดตำแหน่งเนื้อหาให้อยู่กลาง */
+.container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+/* สไตล์หัวข้อ */
+h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #ff6f91; /* เปลี่ยนเป็นสีชมพูอ่อน */
+}
+
+/* ช่องค้นหา */
+input {
+    padding: 10px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* ปุ่มค้นหา */
+button {
+    padding: 10px 20px;
+    background-color: #ff6f91; /* เปลี่ยนเป็นสีชมพูอ่อน */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* ปุ่ม Hover */
+button:hover {
+    background-color: #ff4b6d; /* เปลี่ยนเป็นสีชมพูเข้มขึ้น */
+}
+
+/* ผลลัพธ์การค้นหา */
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #28a745;
+}
+
+/* ปุ่มบันทึกและแชร์ */
+#saveButton, #shareButton {
+    padding: 10px 15px;
+    background-color: #ff6f91; /* ใช้สีเดียวกับปุ่มค้นหา */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 10px 5px;
+}
+
+#saveButton:hover, #shareButton:hover {
+    background-color: #ff4b6d; /* ใช้สีเดียวกันกับปุ่มค้นหา */
+}
+
+/* แผนที่ */
+#map {
+    height: 400px;
+    width: 100%;
+    margin-top: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+}
+
+/* การจัดสไตล์คาเฟ่ */
+.cafe {
+    display: inline-block;
+    margin: 10px;
+    text-align: center;
+    width: 150px; /* ปรับความกว้างของกรอบให้เล็กลง */
+    padding: 10px;
+    border: 2px solid #ff6f91; /* เพิ่มเส้นขอบสีชมพูอ่อน */
+    border-radius: 10px;
+    background-color: #fff; /* สีพื้นหลังภายในกรอบ */
+}
+
+/* สไตล์สำหรับรูปภาพ */
+.cafe img {
+    width: 100%;
+    height: 120px; /* ปรับความสูงของรูปภาพให้เล็กลง */
+    object-fit: cover; /* ทำให้ภาพไม่เสียอัตราส่วน */
+    border-radius: 10px; /* มุมโค้งของรูปภาพ */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* เพิ่มเงาเล็กน้อย */
+}
+
+/* สไตล์สำหรับข้อความชื่อร้าน */
+.cafe p {
+    font-size: 12px; /* ขนาดตัวอักษรเล็กลง */
+    margin-top: 8px;
+    color: #333;
+}
+

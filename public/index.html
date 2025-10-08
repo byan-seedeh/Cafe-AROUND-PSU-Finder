@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe AROUND PSU Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    
+    <div class="container">
+        <h1>Cafe AROUND PSU Finder</h1> 
+        <form id="cafeForm">
+            <input list="cafes" id="cafeName" placeholder="Enter cafe name" required>
+            <datalist id="cafes">
+                <option value="Lagom Cafe">
+                <option value="THE SPACE COFFEE & COMMUNITY">
+                <option value="The Section Cafe">
+                <option value="Yen-Yen Bike Cafe &​ Service">
+                <option value="STARBUCKS PSU">
+            </datalist>
+            <button type="submit">Search</button>
+        </form>
+        
+        <div id="result"></div>
+        <div id="map" style="height: 400px;"></div> 
+
+        <button id="saveButton" style="display: none;">Save Location</button>
+        <button id="shareButton" style="display: none;">Share Location</button>
+
+        <h2>Favorite Cafes:</h2>
+        <ul id="favoritesList"></ul> 
+        
+
+        <div class="cafe">
+            <a href="https://www.google.com/maps?..." target="_blank">
+                <img src="1.jpg" alt="Cafe 1">
+                <p>Lagom Cafe</p>
+            </a>
+        </div>
+        <div class="cafe">
+            <a href="https://www.google.com/maps?..." target="_blank">
+                <img src="2.jpg" alt="Cafe 2">
+                <p>THE SPACE COFFEE & COMMUNITY</p>
+            </a>
+        </div>
+        <div class="cafe">
+            <a href="https://www.google.com/maps?..." target="_blank">
+                <img src="3.jpg" alt="Cafe 3">
+                <p>The Section Cafe</p>
+            </a>
+        </div>
+        <div class="cafe">
+            <a href="https://www.google.com/maps?..." target="_blank">
+                <img src="4.jpg" alt="Cafe 4">
+                <p>Yen-Yen Bike Cafe &​ Service</p>
+            </a>
+        </div>
+        <div class="cafe">
+            <a href="https://www.google.com/maps?..." target="_blank">
+                <img src="5.jpg" alt="Cafe 5">
+                <p>STARBUCKS PSU</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let map; 
+        let marker; 
+        const favorites = []; 
+
+        const cafesData = [
+            {
+                name: "Lagom Cafe",
+                lat: 7.007,
+                lng: 100.498,
+                image: "1.jpg"
+            },
+            {
+                name: "THE SPACE COFFEE & COMMUNITY",
+                lat: 7.009,
+                lng: 100.499,
+                image: "2.jpg"
+            },
+            {
+                name: "The Section Cafe",
+                lat: 7.006,
+                lng: 100.497,
+                image: "3.jpg"
+            },
+            {
+                name: "Yen-Yen Bike Cafe &​ Service",
+                lat: 7.008,
+                lng: 100.496,
+                image: "4.jpg"
+            },
+            {
+                name: "STARBUCKS PSU",
+                lat: 7.010,
+                lng: 100.500,
+                image: "5.jpg"
+            },
+        ];
+
+        // ฟังก์ชันเริ่มต้นแผนที่
+        function initializeMap() {
+            map = L.map('map').setView([7.008, 100.499], 13); // ตั้งตำแหน่งเริ่มต้นของแผนที่
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19
+            }).addTo(map);
+        }
+
+        // ฟังก์ชันสำหรับค้นหาคาเฟ่
+        document.getElementById('cafeForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const cafeName = document.getElementById('cafeName').value;
+
+            // ค้นหาคาเฟ่ในข้อมูล
+            const cafe = cafesData.find(c => c.name.toLowerCase() === cafeName.toLowerCase());
+
+            if (cafe) {
+                const latitude = cafe.lat;
+                const longitude = cafe.lng;
+                document.getElementById('result').innerHTML = `
+                    <h3>${cafe.name}</h3>
+                    <img src="${cafe.image}" alt="${cafe.name}" style="width: 100px; height: auto;">
+                    <p>Location: Lat: ${latitude}, Lng: ${longitude}</p>
+                `;
+
+
+                if (marker) {
+                    map.removeLayer(marker); // ลบ marker เก่า
+                }
+                map.setView([latitude, longitude], 15); 
+                marker = L.marker([latitude, longitude]).addTo(map).bindPopup(cafe.name).openPopup(); 
+
+                document.getElementById('saveButton').style.display = 'inline-block';
+                document.getElementById('shareButton').style.display = 'inline-block';
+
+                document.getElementById('saveButton').onclick = function() {
+                    if (!favorites.includes(cafe.name)) {
+                        favorites.push(cafe.name);
+                        updateFavoritesList();
+                        alert(`${cafe.name} has been added to your favorites!`);
+                    } else {
+                        alert(`${cafe.name} is already in your favorites.`);
+                    }
+                };
+
+                // ฟังก์ชันแชร์
+                document.getElementById('shareButton').onclick = function() {
+                    const shareLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
+                    navigator.clipboard.writeText(shareLink)
+                        .then(() => alert('Location link copied to clipboard!'))
+                        .catch(err => alert('Error copying link'));
+                };
+            } else {
+                alert('Error: Location not found');
+            }
+        });
+
+        // ฟังก์ชันอัปเดตรายการร้านที่ชอบ
+        function updateFavoritesList() {
+            const favoritesList = document.getElementById('favoritesList');
+            favoritesList.innerHTML = '';
+            favorites.forEach(favorite => {
+                const li = document.createElement('li');
+                li.textContent = favorite;
+                favoritesList.appendChild(li);
+            });
+        }
+
+        // ฟังก์ชันอัปเดตประวัติการค้นหา
+        function updateSearchHistory() {
+            const searchHistoryDiv = document.getElementById('searchHistory');
+            searchHistoryDiv.innerHTML = '';
+            searchHistory.forEach(item => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <h4>${item.name}</h4>
+                    <img src="${item.image}" alt="${item.name}" style="width: 100px; height: auto;">
+                `;
+                searchHistoryDiv.appendChild(div);
+            });
+        }
+
+        // เรียกใช้ฟังก์ชันเริ่มต้นแผนที่เมื่อโหลดหน้า
+        window.onload = initializeMap;
+    </script>
+</body>
+</html>
